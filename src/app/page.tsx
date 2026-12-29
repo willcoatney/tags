@@ -97,6 +97,13 @@ function LandingPage() {
                 See a sample SOW first →
               </Link>
             </div>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-xs">
+              <Link href="/homeowners" className="hover:underline transition-colors" style={{ color: 'oklch(0.57 0.135 183)' }}>Homeowners →</Link>
+              <Link href="/property-managers" className="hover:underline transition-colors" style={{ color: 'oklch(0.57 0.135 183)' }}>Property Managers →</Link>
+              <Link href="/property-investors" className="hover:underline transition-colors" style={{ color: 'oklch(0.57 0.135 183)' }}>Investors →</Link>
+              <Link href="/maintenance-professionals" className="hover:underline transition-colors" style={{ color: 'oklch(0.57 0.135 183)' }}>Maintenance Pros →</Link>
+              <Link href="/resources" className="hover:underline transition-colors" style={{ color: 'oklch(0.57 0.135 183)' }}>Resources →</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -640,6 +647,66 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* STRUCTURED DATA */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'TAGS — The Apartment Guys System',
+            url: 'https://www.tagyourproject.com',
+            logo: 'https://www.tagyourproject.com/tags-logo.jpg',
+            description: 'TAGS generates professional Scopes of Work and cost estimates for home repairs and property maintenance — before you hire a contractor.',
+            contactPoint: {
+              '@type': 'ContactPoint',
+              email: 'hello@tagyourproject.com',
+              contactType: 'customer support',
+            },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: 'TAGS',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            description: 'AI-powered Scope of Work generator for home repairs and property maintenance.',
+            url: 'https://www.tagyourproject.com',
+            offers: [
+              {
+                '@type': 'Offer',
+                name: 'Property Manager Plan',
+                price: '50',
+                priceCurrency: 'USD',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '50',
+                  priceCurrency: 'USD',
+                  unitText: 'month',
+                },
+              },
+              {
+                '@type': 'Offer',
+                name: 'Homeowner Pay-Per-SOW',
+                price: '20',
+                priceCurrency: 'USD',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '20',
+                  priceCurrency: 'USD',
+                  unitText: 'SOW',
+                },
+              },
+            ],
+          }),
+        }}
+      />
+
       {/* FOOTER */}
       <footer className="px-6 md:px-12 py-8" style={{ borderTop: '1px solid oklch(0.20 0.022 252)' }}>
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -647,10 +714,13 @@ function LandingPage() {
             <img src="/tags-logo.jpg" alt="TAGS" className="h-7 max-w-[90px] object-contain rounded-sm" />
             <span className="text-sm" style={{ color: 'oklch(0.38 0.015 252)' }}>— Your Project. Professionally Defined.</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/login" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Sign In</Link>
-            <Link href="/register/pm" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>For Property Managers</Link>
-            <Link href="/register/homeowner" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>For Homeowners</Link>
+            <Link href="/homeowners" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Homeowners</Link>
+            <Link href="/property-managers" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Property Managers</Link>
+            <Link href="/property-investors" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Investors</Link>
+            <Link href="/maintenance-professionals" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Maintenance Pros</Link>
+            <Link href="/resources" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Resources</Link>
           </div>
         </div>
         <div className="max-w-6xl mx-auto mt-6 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: '1px solid oklch(0.17 0.022 252)' }}>
