@@ -15,7 +15,7 @@ export default function TermsPage() {
 
       <div className="max-w-3xl mx-auto px-6 md:px-12 py-20">
         <h1 className="text-4xl font-bold text-white mb-3">Terms of Service</h1>
-        <p className="text-sm mb-12" style={{ color: 'oklch(0.50 0.02 252)' }}>Last updated: July 2026</p>
+        <p className="text-sm mb-12" style={{ color: 'oklch(0.50 0.02 252)' }}>Last updated: December 2026</p>
 
         <div className="space-y-10" style={{ color: 'oklch(0.72 0.015 252)' }}>
 
@@ -39,7 +39,8 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">Pricing & Fees</h2>
             <ul className="space-y-3 list-disc list-inside leading-relaxed">
-              <li><strong className="text-white">Property Managers:</strong> $50 per month per community. Includes 3 free Scope of Work generations to start — no credit card required for the trial. Early access accounts are grandfathered at current rates.</li>
+              <li><strong className="text-white">Property Managers &amp; Maintenance Professionals:</strong> $50 per month per property. Includes 3 free Scope of Work generations per property to start — no credit card required for the trial. Early access accounts are grandfathered at current rates.</li>
+              <li><strong className="text-white">Property Investors:</strong> $50 per month per property. No free trial — full access begins at sign-up.</li>
               <li><strong className="text-white">Homeowners:</strong> $20 per Scope of Work generated. No subscription required.</li>
               <li>All fees are processed through Stripe. By providing payment information, you authorize TAGS to charge applicable fees.</li>
               <li>Fees are non-refundable except as required by applicable law.</li>

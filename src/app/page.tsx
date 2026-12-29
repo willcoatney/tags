@@ -448,9 +448,9 @@ function LandingPage() {
             {
               icon: '📊',
               role: 'Property Investor',
-              price: '$50/month · one account, all your properties',
+              price: '$50/month per property',
               href: '/register/pm',
-              body: 'Build a preliminary renovation budget before committing to a property. Get a professional scope and cost estimate on any acquisition target in minutes — from your phone, before you\'ve even made an offer. One $50/month account covers your full portfolio, not per property.',
+              body: 'Build a preliminary renovation budget before committing to a property. Get a professional scope and cost estimate on any acquisition target in minutes — from your phone, before you\'ve even made an offer. $50/month per property.',
               cta: 'Get Started →',
               accent: 'oklch(0.57 0.135 183)',
               bg: 'oklch(0.18 0.06 183)',
