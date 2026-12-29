@@ -92,7 +92,7 @@ export default function PropertyInvestorsPage() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
           <TrackingLink
-            href="/register/pm"
+            href="/register/investor"
             eventName="signup_click"
             eventParams={{ audience: 'investor' }}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white transition-all duration-150 active:scale-[0.98]"
@@ -225,7 +225,7 @@ export default function PropertyInvestorsPage() {
               ))}
             </ul>
             <TrackingLink
-              href="/register/pm"
+              href="/register/investor"
               eventName="signup_click"
               eventParams={{ audience: 'investor' }}
               className="inline-flex items-center justify-center w-full py-3.5 rounded-xl text-base font-semibold text-white transition-all"

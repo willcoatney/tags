@@ -115,7 +115,7 @@ function RegisterPMForm() {
               className="text-xs font-medium px-2.5 py-1 rounded-full"
               style={{ background: 'oklch(0.22 0.03 252)', color: 'oklch(0.65 0.02 252)' }}
             >
-              🔒 Invite-only beta · $50/community
+              🔒 Invite-only beta · $50/month per property
             </span>
           </div>
 

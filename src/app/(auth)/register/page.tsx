@@ -88,9 +88,15 @@ export default function RegisterPage() {
 
       {/* Maintenance pro / investor note */}
       <p className="mt-6 text-xs text-center" style={{ color: 'oklch(0.45 0.015 252)' }}>
-        Maintenance professional or property investor?{' '}
+        Maintenance professional?{' '}
         <Link href="/register/pm" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>
           Use the Property Manager account →
+        </Link>
+      </p>
+      <p className="mt-2 text-xs text-center" style={{ color: 'oklch(0.45 0.015 252)' }}>
+        Property investor?{' '}
+        <Link href="/register/investor" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>
+          Investor sign-up — $50/month per property →
         </Link>
       </p>
 

@@ -29,15 +29,24 @@ export async function POST(req: NextRequest) {
 
   const { projectId, jobCategory, projectType, description, propertyAddress, unitNumber, photoUrls } = await req.json()
 
-  // PM free trial gate — 3 free SOWs per organization
+  // PM / investor subscription gate
   if (!isHomeowner && profile?.role === 'pm') {
     const { data: org } = await admin
       .from('organizations')
-      .select('subscription_status')
+      .select('subscription_status, type')
       .eq('id', profile.organization_id)
       .single()
 
     if (org?.subscription_status !== 'active') {
+      // Investors get no free trial — subscription required from the first SOW
+      if (org?.type === 'investor') {
+        return new Response(JSON.stringify({
+          error: 'An active subscription is required to generate Scopes of Work. Property investors do not have a free trial.',
+          code: 'SUBSCRIPTION_REQUIRED',
+        }), { status: 402 })
+      }
+
+      // PM free trial gate — 3 free SOWs per organization
       const { count } = await admin
         .from('projects')
         .select('id', { count: 'exact', head: true })

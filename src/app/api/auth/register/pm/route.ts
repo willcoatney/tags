@@ -4,13 +4,16 @@ import { sendSMS } from '@/lib/sms'
 import { logError, ErrorCategory, ErrorSeverity } from '@/lib/error-logger'
 
 export async function POST(req: NextRequest) {
-  const { fullName, email, phone, password, companyName, portfolioToken } = await req.json()
+  const { fullName, email, phone, password, companyName, portfolioToken, orgType } = await req.json()
   const admin = createAdminClient()
+
+  // Validate org type — only 'pm' and 'investor' are accepted via this route
+  const resolvedOrgType = orgType === 'investor' ? 'investor' : 'pm'
 
   // 1. Create org
   const { data: org, error: orgErr } = await admin.from('organizations').insert({
     name: companyName,
-    type: 'pm',
+    type: resolvedOrgType,
   }).select().single()
 
   if (orgErr) return NextResponse.json({ error: orgErr.message }, { status: 500 })
