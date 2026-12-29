@@ -162,7 +162,7 @@ function LandingPage() {
               { label: 'Property Manager', href: '/register/pm', icon: '🏢', desc: 'Unlimited SOWs · $50/mo after 3 free' },
               { label: 'Homeowner', href: '/register/homeowner', icon: '🏠', desc: 'Pay per scope · $20/SOW' },
               { label: 'Maintenance Pro', href: '/register/pm', icon: '🔧', desc: 'Generate scopes for approval' },
-              { label: 'Property Investor', href: '/register/pm', icon: '📊', desc: 'Build a renovation budget before you close' },
+              { label: 'Property Investor', href: '/register/investor', icon: '📊', desc: 'Build a renovation budget before you close' },
             ].map(card => (
               <Link
                 key={card.label}
@@ -449,7 +449,7 @@ function LandingPage() {
               icon: '📊',
               role: 'Property Investor',
               price: '$50/month per property',
-              href: '/register/pm',
+              href: '/register/investor',
               body: 'Build a preliminary renovation budget before committing to a property. Get a professional scope and cost estimate on any acquisition target in minutes — from your phone, before you\'ve even made an offer. $50/month per property.',
               cta: 'Get Started →',
               accent: 'oklch(0.57 0.135 183)',

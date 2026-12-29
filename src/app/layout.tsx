@@ -32,6 +32,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: '_VVe2Ey3UUYYWGPqktVZB-m2F68GLdrIAme3VAWdVEA',
+  },
   openGraph: {
     title: 'TAGS — Stop letting contractors write your scope.',
     description: 'Describe the problem. Upload a photo. Get a professional Scope of Work in 60 seconds — then share it with any contractor you choose.',
