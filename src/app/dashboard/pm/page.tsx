@@ -43,9 +43,11 @@ export default async function PMDashboard() {
 
   const { data: org } = await admin
     .from('organizations')
-    .select('subscription_status')
+    .select('subscription_status, type')
     .eq('id', profile.organization_id)
     .single()
+
+  const isInvestor = org?.type === 'investor'
 
   const { count: freeSowsUsed } = await admin
     .from('projects')
@@ -95,36 +97,60 @@ export default async function PMDashboard() {
         </Link>
       </div>
 
-      {/* Trial Banner */}
+      {/* Subscription / Trial Banner */}
       {!isSubscribed && (
-        <div className="rounded-xl px-5 py-4 flex items-center justify-between gap-4 flex-wrap"
-          style={{
-            background: trialExhausted ? 'oklch(0.18 0.06 25)' : 'oklch(0.18 0.06 183)',
-            border: `1px solid ${trialExhausted ? 'oklch(0.35 0.10 25)' : 'oklch(0.35 0.10 183)'}`,
-          }}>
-          <div className="flex items-center gap-3">
-            <span className="text-xl">{trialExhausted ? '🔒' : '🎁'}</span>
-            <div>
-              <p className="text-sm font-semibold text-white">
-                {trialExhausted
-                  ? 'Free trial complete — subscribe to generate more SOWs'
-                  : `Free trial: ${trialRemaining} of 3 SOW${trialRemaining !== 1 ? 's' : ''} remaining`}
-              </p>
-              <p className="text-xs mt-0.5" style={{ color: trialExhausted ? 'oklch(0.72 0.12 25)' : 'oklch(0.72 0.12 183)' }}>
-                {trialExhausted
-                  ? 'Subscribe for $50/month — unlimited SOWs, no per-use fees.'
-                  : 'No credit card required. Subscribe anytime for unlimited SOWs.'}
-              </p>
+        isInvestor ? (
+          /* Investor: no trial — subscription required */
+          <div className="rounded-xl px-5 py-4 flex items-center justify-between gap-4 flex-wrap"
+            style={{ background: 'oklch(0.18 0.06 25)', border: '1px solid oklch(0.35 0.10 25)' }}>
+            <div className="flex items-center gap-3">
+              <span className="text-xl">🔒</span>
+              <div>
+                <p className="text-sm font-semibold text-white">Subscription required to generate SOWs</p>
+                <p className="text-xs mt-0.5" style={{ color: 'oklch(0.72 0.12 25)' }}>
+                  Property investors do not have a free trial. Subscribe for $50/month per property.
+                </p>
+              </div>
             </div>
+            <Link
+              href="/dashboard/billing"
+              className="px-4 py-2 rounded-lg text-sm font-semibold text-white whitespace-nowrap"
+              style={{ background: 'oklch(0.55 0.15 25)' }}
+            >
+              Subscribe Now →
+            </Link>
           </div>
-          <Link
-            href="/dashboard/billing"
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white whitespace-nowrap"
-            style={{ background: trialExhausted ? 'oklch(0.55 0.15 25)' : 'oklch(0.57 0.135 183)' }}
-          >
-            {trialExhausted ? 'Subscribe Now →' : 'View Plans →'}
-          </Link>
-        </div>
+        ) : (
+          /* PM: free trial banner */
+          <div className="rounded-xl px-5 py-4 flex items-center justify-between gap-4 flex-wrap"
+            style={{
+              background: trialExhausted ? 'oklch(0.18 0.06 25)' : 'oklch(0.18 0.06 183)',
+              border: `1px solid ${trialExhausted ? 'oklch(0.35 0.10 25)' : 'oklch(0.35 0.10 183)'}`,
+            }}>
+            <div className="flex items-center gap-3">
+              <span className="text-xl">{trialExhausted ? '🔒' : '🎁'}</span>
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  {trialExhausted
+                    ? 'Free trial complete — subscribe to generate more SOWs'
+                    : `Free trial: ${trialRemaining} of 3 SOW${trialRemaining !== 1 ? 's' : ''} remaining`}
+                </p>
+                <p className="text-xs mt-0.5" style={{ color: trialExhausted ? 'oklch(0.72 0.12 25)' : 'oklch(0.72 0.12 183)' }}>
+                  {trialExhausted
+                    ? 'Subscribe for $50/month per property — unlimited SOWs, no per-use fees.'
+                    : 'No credit card required. Subscribe anytime for unlimited SOWs.'}
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/dashboard/billing"
+              className="px-4 py-2 rounded-lg text-sm font-semibold text-white whitespace-nowrap"
+              style={{ background: trialExhausted ? 'oklch(0.55 0.15 25)' : 'oklch(0.57 0.135 183)' }}
+            >
+              {trialExhausted ? 'Subscribe Now →' : 'View Plans →'}
+            </Link>
+          </div>
+        )
       )}
 
       {/* Stats */}
