@@ -415,7 +415,7 @@ function LandingPage() {
             {
               icon: '🏢',
               role: 'Property Manager',
-              price: '$50/month · 3 free SOWs to start',
+              price: '$50/month per property · 3 free SOWs to start',
               href: '/register/pm',
               body: 'Managing repairs across multiple units means constant scope disputes and surprise invoices. TAGS gives every job a professional document before the first contractor sets foot on-site — so quotes come back apples-to-apples and scope changes are easier to manage. We\'re not asking you to change the contractors you trust. We\'re helping you give them a clearer project to price.',
               cta: 'Start Free →',
@@ -437,7 +437,7 @@ function LandingPage() {
             {
               icon: '🔧',
               role: 'Maintenance Professional',
-              price: '$50/month · same PM account',
+              price: '$50/month per property · same PM account',
               href: '/register/pm',
               body: 'Generate Scopes of Work for internal approval before engaging contractors. Arrive at every vendor conversation with a defined, documented scope already in hand — no more back-and-forth on what the job actually covers.',
               cta: 'Get Started →',
@@ -498,7 +498,7 @@ function LandingPage() {
                 <div>
                   <p className="text-xl font-bold text-white">Property Manager</p>
                   <p className="text-sm font-semibold mt-1" style={{ color: 'oklch(0.78 0.16 75)' }}>✦ Try Your First 3 Scopes Free</p>
-                  <p className="text-xs mt-0.5" style={{ color: 'oklch(0.55 0.02 252)' }}>No credit card required · One account, all your projects</p>
+                  <p className="text-xs mt-0.5" style={{ color: 'oklch(0.55 0.02 252)' }}>No credit card required · $50/month per property after trial</p>
                 </div>
                 <div className="text-right">
                   <div className="text-4xl font-black text-white">$50</div>
@@ -508,7 +508,7 @@ function LandingPage() {
               <ul className="space-y-3 mb-8">
                 {[
                   '3 free SOWs to start — no credit card required',
-                  'Then $50/month for unlimited SOWs',
+                  'Then $50/month per property for unlimited SOWs',
                   'AI-generated in under 60 seconds',
                   'Full 7-section professional format',
                   'Materials, labor, and cost estimate included',
@@ -583,7 +583,7 @@ function LandingPage() {
             },
             {
               q: 'Is there a free trial for property managers?',
-              a: 'Yes. Property managers get 3 free Scope of Work generations — no credit card required. After your 3rd SOW, the plan is $50/month per account for unlimited SOWs. One account covers all your properties.',
+              a: 'Yes. Property managers get 3 free Scope of Work generations per property — no credit card required. After your 3rd SOW, the plan is $50/month per property for unlimited SOWs.',
             },
             {
               q: 'How accurate is the cost estimate?',
