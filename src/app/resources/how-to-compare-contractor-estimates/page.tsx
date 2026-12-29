@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'How to Compare Contractor Estimates — TAGS',
   description: "Most homeowners and property managers compare contractor estimates wrong. Here's how to get apples-to-apples bids and avoid the most common trap.",
   alternates: {
-    canonical: 'https://www.tagyourproject.com/resources/how-to-compare-contractor-estimates',
+    canonical: 'https://tagyourproject.com/resources/how-to-compare-contractor-estimates',
   },
 }
 
@@ -31,10 +31,10 @@ export default function HowToCompareContractorEstimatesPage() {
             publisher: {
               '@type': 'Organization',
               name: 'TAGS — The Apartment Guys System',
-              url: 'https://www.tagyourproject.com',
+              url: 'https://tagyourproject.com',
             },
             datePublished: publishDate,
-            url: 'https://www.tagyourproject.com/resources/how-to-compare-contractor-estimates',
+            url: 'https://tagyourproject.com/resources/how-to-compare-contractor-estimates',
           }),
         }}
       />

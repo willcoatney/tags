@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Repair Documentation for Maintenance Professionals — TAGS | SOW for Approval',
   description: 'TAGS helps maintenance professionals generate professional Scopes of Work for internal approval before engaging contractors. Document every repair, standardize every vendor conversation.',
   alternates: {
-    canonical: 'https://www.tagyourproject.com/maintenance-professionals',
+    canonical: 'https://tagyourproject.com/maintenance-professionals',
   },
 }
 

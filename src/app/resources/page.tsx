@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Resources — TAGS | Home Repair & Contractor Guides',
   description: 'Guides and articles on comparing contractor estimates, writing home repair scopes, and standardizing apartment maintenance bids.',
   alternates: {
-    canonical: 'https://www.tagyourproject.com/resources',
+    canonical: 'https://tagyourproject.com/resources',
   },
 }
 

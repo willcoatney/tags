@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Renovation Budgets for Property Investors — TAGS | Capital Improvement Scopes',
   description: 'TAGS helps property investors build preliminary renovation budgets and professional Scopes of Work for any acquisition target — before you make an offer. $50/month, no free trial.',
   alternates: {
-    canonical: 'https://www.tagyourproject.com/property-investors',
+    canonical: 'https://tagyourproject.com/property-investors',
   },
 }
 

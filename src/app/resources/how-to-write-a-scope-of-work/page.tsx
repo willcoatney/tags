@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'How to Write a Scope of Work for Home Repairs — TAGS',
   description: "A scope of work defines what gets done, how it gets done, and what it costs — before a single contractor sees your project. Here's what to include.",
   alternates: {
-    canonical: 'https://www.tagyourproject.com/resources/how-to-write-a-scope-of-work',
+    canonical: 'https://tagyourproject.com/resources/how-to-write-a-scope-of-work',
   },
 }
 
@@ -31,10 +31,10 @@ export default function HowToWriteAScopeOfWorkPage() {
             publisher: {
               '@type': 'Organization',
               name: 'TAGS — The Apartment Guys System',
-              url: 'https://www.tagyourproject.com',
+              url: 'https://tagyourproject.com',
             },
             datePublished: publishDate,
-            url: 'https://www.tagyourproject.com/resources/how-to-write-a-scope-of-work',
+            url: 'https://tagyourproject.com/resources/how-to-write-a-scope-of-work',
           }),
         }}
       />

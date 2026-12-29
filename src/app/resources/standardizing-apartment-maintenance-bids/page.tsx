@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'How to Standardize Apartment Maintenance Bids — TAGS',
   description: "Property managers who standardize their maintenance scopes reduce invoice disputes, speed up approvals, and get better contractor relationships. Here's the system.",
   alternates: {
-    canonical: 'https://www.tagyourproject.com/resources/standardizing-apartment-maintenance-bids',
+    canonical: 'https://tagyourproject.com/resources/standardizing-apartment-maintenance-bids',
   },
 }
 
@@ -31,10 +31,10 @@ export default function StandardizingApartmentMaintenanceBidsPage() {
             publisher: {
               '@type': 'Organization',
               name: 'TAGS — The Apartment Guys System',
-              url: 'https://www.tagyourproject.com',
+              url: 'https://tagyourproject.com',
             },
             datePublished: publishDate,
-            url: 'https://www.tagyourproject.com/resources/standardizing-apartment-maintenance-bids',
+            url: 'https://tagyourproject.com/resources/standardizing-apartment-maintenance-bids',
           }),
         }}
       />

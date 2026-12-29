@@ -655,8 +655,8 @@ function LandingPage() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'TAGS — The Apartment Guys System',
-            url: 'https://www.tagyourproject.com',
-            logo: 'https://www.tagyourproject.com/tags-logo.jpg',
+            url: 'https://tagyourproject.com',
+            logo: 'https://tagyourproject.com/tags-logo.jpg',
             description: 'TAGS generates professional Scopes of Work and cost estimates for home repairs and property maintenance — before you hire a contractor.',
             contactPoint: {
               '@type': 'ContactPoint',
@@ -676,7 +676,7 @@ function LandingPage() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
             description: 'AI-powered Scope of Work generator for home repairs and property maintenance.',
-            url: 'https://www.tagyourproject.com',
+            url: 'https://tagyourproject.com',
             offers: [
               {
                 '@type': 'Offer',

@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   description: 'Describe the problem. Upload a photo. Get a professional Scope of Work in 60 seconds — then share it with any contractor you choose.',
-  metadataBase: new URL('https://www.tagyourproject.com'),
+  metadataBase: new URL('https://tagyourproject.com'),
   keywords: ['scope of work', 'contractor estimates', 'home repair scope', 'property manager maintenance', 'renovation budget', 'SOW generator', 'contractor bid comparison'],
   alternates: {
-    canonical: 'https://www.tagyourproject.com',
+    canonical: 'https://tagyourproject.com',
   },
   robots: {
     index: true,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TAGS — Stop letting contractors write your scope.',
     description: 'Describe the problem. Upload a photo. Get a professional Scope of Work in 60 seconds — then share it with any contractor you choose.',
-    url: 'https://www.tagyourproject.com',
+    url: 'https://tagyourproject.com',
     siteName: 'TAGS',
     images: [
       {

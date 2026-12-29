@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Property Management Maintenance Scopes — TAGS | Multifamily SOW Tool',
   description: 'TAGS helps property managers generate professional Scopes of Work for maintenance and repairs across all units — in seconds. First 3 SOWs free. No contractor network required.',
   alternates: {
-    canonical: 'https://www.tagyourproject.com/property-managers',
+    canonical: 'https://tagyourproject.com/property-managers',
   },
 }
 
@@ -66,8 +66,8 @@ export default function PropertyManagersPage() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'TAGS — The Apartment Guys System',
-            url: 'https://www.tagyourproject.com',
-            logo: 'https://www.tagyourproject.com/tags-logo.jpg',
+            url: 'https://tagyourproject.com',
+            logo: 'https://tagyourproject.com/tags-logo.jpg',
             description: 'TAGS generates professional Scopes of Work for property maintenance and home repairs — in seconds, from any device.',
           }),
         }}

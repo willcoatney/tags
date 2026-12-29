@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Scope of Work for Homeowners — TAGS | Home Repair Cost Estimates',
   description: 'Before you hire a contractor, TAG YOUR PROJECT. TAGS generates a professional Scope of Work and cost estimate for any home repair — in 60 seconds, from your phone.',
   alternates: {
-    canonical: 'https://www.tagyourproject.com/homeowners',
+    canonical: 'https://tagyourproject.com/homeowners',
   },
 }
 

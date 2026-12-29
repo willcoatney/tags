@@ -46,6 +46,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: 'https://www.tagyourproject.com/sitemap.xml',
+    sitemap: 'https://tagyourproject.com/sitemap.xml',
   }
 }
