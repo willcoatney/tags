@@ -3,6 +3,13 @@ import Link from 'next/link'
 import ShowcaseTabs from '@/components/ShowcaseTabs'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://tagyourproject.com',
+  },
+}
 
 export default async function Home() {
   const supabase = await createClient()

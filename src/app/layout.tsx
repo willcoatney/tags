@@ -19,9 +19,6 @@ export const metadata: Metadata = {
   description: 'Describe the problem. Upload a photo. Get a professional Scope of Work in 60 seconds — then share it with any contractor you choose.',
   metadataBase: new URL('https://tagyourproject.com'),
   keywords: ['scope of work', 'contractor estimates', 'home repair scope', 'property manager maintenance', 'renovation budget', 'SOW generator', 'contractor bid comparison'],
-  alternates: {
-    canonical: 'https://tagyourproject.com',
-  },
   robots: {
     index: true,
     follow: true,

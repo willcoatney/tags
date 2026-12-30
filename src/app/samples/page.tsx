@@ -16,6 +16,9 @@ const SAMPLES = [
 export const metadata = {
   title: 'Sample Scopes of Work — TAGS',
   description: 'Browse professional Scope of Work examples for common repairs and renovations. See exactly what a TAGS-generated SOW looks like before you start.',
+  alternates: {
+    canonical: 'https://tagyourproject.com/samples',
+  },
 }
 
 export default function SamplesPage() {

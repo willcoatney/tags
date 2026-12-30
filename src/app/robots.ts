@@ -24,6 +24,7 @@ export default function robots(): MetadataRoute.Robots {
           '/forgot-password',
           '/reset-password',
           '/share/',
+          '/for-contractors',
         ],
       },
       {
@@ -43,6 +44,7 @@ export default function robots(): MetadataRoute.Robots {
           '/dashboard/',
           '/api/',
           '/share/',
+          '/for-contractors',
         ],
       },
     ],

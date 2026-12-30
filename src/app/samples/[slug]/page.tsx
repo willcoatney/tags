@@ -14,6 +14,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `${sample.title} — Sample Scope of Work | TAGS`,
     description: sample.metaDescription,
+    alternates: {
+      canonical: `https://tagyourproject.com/samples/${params.slug}`,
+    },
   }
 }
 
