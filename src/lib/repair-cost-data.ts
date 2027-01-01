@@ -11,6 +11,8 @@ export interface RepairCostEntry {
   scope: string[]
   materials: { item: string; qty: string; unitCost: string; total: string }[]
   materialsSubtotal: string
+  /** Optional disposal/haul-off cost shown as a separate line in the project cost table */
+  disposal?: string
   labor: { trade: string; crew: string; hours: string; subtotal: string }
   exclusions: string[]
   estimatedTotal: string
@@ -47,8 +49,9 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Roofing nails', qty: '1 lb', unitCost: '$8.00', total: '$8.00' },
       { item: 'Roofing sealant/caulk', qty: '2 tubes', unitCost: '$6.00', total: '$12.00' },
       { item: 'Drip edge (if needed)', qty: '10 LF', unitCost: '$1.00', total: '$10.00' },
+      { item: 'Material overage + contingency allowance (13%)', qty: '—', unitCost: '—', total: '$25.00' },
     ],
-    materialsSubtotal: '$190.00',
+    materialsSubtotal: '$215.00',
     labor: {
       trade: 'Roofer',
       crew: '1–2 technicians',
@@ -96,8 +99,9 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Primer (1 qt)', qty: '1', unitCost: '$14.00', total: '$14.00' },
       { item: 'Interior paint — matching color (1 qt)', qty: '1', unitCost: '$22.00', total: '$22.00' },
       { item: 'Painter\'s tape and drop cloth', qty: '1 set', unitCost: '$12.00', total: '$12.00' },
+      { item: 'Material overage + contingency allowance (14%)', qty: '—', unitCost: '—', total: '$12.00' },
     ],
-    materialsSubtotal: '$83.00',
+    materialsSubtotal: '$95.00',
     labor: {
       trade: 'Drywall finisher / painter',
       crew: '1 worker',
@@ -144,8 +148,9 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Exterior caulk', qty: '4 tubes', unitCost: '$4.00', total: '$16.00' },
       { item: 'Trim lumber (if needed)', qty: '20 LF', unitCost: '$3.00', total: '$60.00' },
       { item: 'Exterior paint — trim touch-up', qty: '1 qt', unitCost: '$35.00', total: '$35.00' },
+      { item: 'Material overage + contingency allowance (12%)', qty: '—', unitCost: '—', total: '$159.00' },
     ],
-    materialsSubtotal: '$1,271.00',
+    materialsSubtotal: '$1,430.00',
     labor: {
       trade: 'Carpenter / window installer',
       crew: '2 workers',
@@ -239,8 +244,9 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Disposal inlet gasket', qty: '1', unitCost: '$12.00', total: '$12.00' },
       { item: 'Teflon tape (PTFE)', qty: '1 roll', unitCost: '$3.00', total: '$3.00' },
       { item: 'Antimicrobial mold spray', qty: '1 bottle', unitCost: '$15.00', total: '$15.00' },
+      { item: 'Material overage + contingency allowance (14%)', qty: '—', unitCost: '—', total: '$15.00' },
     ],
-    materialsSubtotal: '$110.00',
+    materialsSubtotal: '$125.00',
     labor: {
       trade: 'Plumber',
       crew: '1 plumber',
@@ -388,8 +394,10 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Hidden hangers (120) + screws', qty: '120', unitCost: '$1.10 ea', total: '$132.00' },
       { item: 'Downspout straps and extensions', qty: '1 set', unitCost: '$45.00', total: '$45.00' },
       { item: 'Gutter sealant (6 tubes)', qty: '6', unitCost: '$10.00', total: '$60.00' },
+      { item: 'Misc hardware and material allowance (7%)', qty: '—', unitCost: '—', total: '$80.00' },
     ],
-    materialsSubtotal: '$1,140.00',
+    materialsSubtotal: '$1,220.00',
+    disposal: '$80.00',
     labor: {
       trade: 'Gutter installer',
       crew: '2–3 technicians',
@@ -435,8 +443,9 @@ export const REPAIR_COSTS: RepairCostEntry[] = [
       { item: 'Transition strips (5 doorways)', qty: '5', unitCost: '$18.00', total: '$90.00' },
       { item: 'Shoe molding (200 LF)', qty: '200 LF', unitCost: '$0.80/LF', total: '$160.00' },
       { item: 'Construction adhesive', qty: '2 tubes', unitCost: '$15.00', total: '$30.00' },
+      { item: 'Material overage + waste allowance (12%)', qty: '—', unitCost: '—', total: '$346.00' },
     ],
-    materialsSubtotal: '$2,809.00',
+    materialsSubtotal: '$3,155.00',
     labor: {
       trade: 'Flooring installer',
       crew: '2 workers',

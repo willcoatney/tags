@@ -136,7 +136,7 @@ export default function RepairCostLibraryPage() {
             <Link href="/register/investor"
               className="inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.98]"
               style={{ border: '1px solid oklch(0.40 0.02 252)', color: 'oklch(0.75 0.015 252)' }}>
-              Investors — $50/mo per property →
+              Investors — $50/month per property →
             </Link>
           </div>
         </div>

@@ -25,11 +25,40 @@ function formatDate(dateStr: string): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
+/** Parse a dollar string like "$1,430.00" → 1430. Returns 0 if not parseable. */
+function parseDollar(s: string): number {
+  const n = parseFloat(s.replace(/[$,]/g, ''))
+  return isNaN(n) ? 0 : n
+}
+
+/** Return true if the string is a clean dollar amount we can sum */
+function isCleanDollar(s: string): boolean {
+  return /^\$[\d,]+(\.\d{2})?$/.test(s.trim())
+}
+
+/** Format a number as a dollar string with no decimals */
+function formatDollar(n: number): string {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+}
+
 export default function RepairCostEntryPage({ params }: { params: { slug: string } }) {
   const entry = getRepairCostBySlug(params.slug)
   if (!entry) notFound()
 
   const relatedRepairs = REPAIR_COSTS.filter(r => r.slug !== entry.slug).slice(0, 3)
+
+  // Compute totals from line items when all values are clean dollar amounts
+  const allMaterialsClean = entry.materials.every(m => isCleanDollar(m.total))
+  const laborClean = isCleanDollar(entry.labor.subtotal)
+  const disposalClean = !entry.disposal || isCleanDollar(entry.disposal)
+  const canCompute = allMaterialsClean && laborClean && disposalClean
+
+  const computedMaterialsTotal = canCompute
+    ? entry.materials.reduce((sum, m) => sum + parseDollar(m.total), 0)
+    : 0
+  const computedDisposal = (canCompute && entry.disposal) ? parseDollar(entry.disposal) : 0
+  const computedLabor = canCompute ? parseDollar(entry.labor.subtotal) : 0
+  const computedTotal = canCompute ? computedMaterialsTotal + computedDisposal + computedLabor : 0
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -166,7 +195,9 @@ export default function RepairCostEntryPage({ params }: { params: { slug: string
                 ))}
                 <tr style={{ background: 'oklch(0.20 0.025 252)', borderTop: '2px solid oklch(0.28 0.025 252)' }}>
                   <td className="px-4 py-3 font-bold text-white" colSpan={3}>Materials Subtotal</td>
-                  <td className="px-4 py-3 text-right font-bold text-white">{entry.materialsSubtotal}</td>
+                  <td className="px-4 py-3 text-right font-bold text-white">
+                    {canCompute ? formatDollar(computedMaterialsTotal) : entry.materialsSubtotal}
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -208,15 +239,27 @@ export default function RepairCostEntryPage({ params }: { params: { slug: string
               <tbody>
                 <tr style={{ background: 'oklch(0.17 0.022 252)', borderBottom: '1px solid oklch(0.20 0.020 252)' }}>
                   <td className="px-4 py-3" style={{ color: 'oklch(0.75 0.015 252)' }}>Materials</td>
-                  <td className="px-4 py-3 text-right" style={{ color: 'oklch(0.75 0.015 252)' }}>{entry.materialsSubtotal}</td>
+                  <td className="px-4 py-3 text-right" style={{ color: 'oklch(0.75 0.015 252)' }}>
+                    {canCompute ? formatDollar(computedMaterialsTotal) : entry.materialsSubtotal}
+                  </td>
                 </tr>
-                <tr style={{ background: 'oklch(0.155 0.020 252)', borderBottom: '2px solid oklch(0.28 0.025 252)' }}>
+                {entry.disposal && (
+                  <tr style={{ background: 'oklch(0.155 0.020 252)', borderBottom: '1px solid oklch(0.20 0.020 252)' }}>
+                    <td className="px-4 py-3" style={{ color: 'oklch(0.75 0.015 252)' }}>Disposal — haul-off of existing material</td>
+                    <td className="px-4 py-3 text-right" style={{ color: 'oklch(0.75 0.015 252)' }}>{entry.disposal}</td>
+                  </tr>
+                )}
+                <tr style={{ background: entry.disposal ? 'oklch(0.17 0.022 252)' : 'oklch(0.155 0.020 252)', borderBottom: '2px solid oklch(0.28 0.025 252)' }}>
                   <td className="px-4 py-3" style={{ color: 'oklch(0.75 0.015 252)' }}>Labor</td>
-                  <td className="px-4 py-3 text-right" style={{ color: 'oklch(0.75 0.015 252)' }}>{entry.labor.subtotal}</td>
+                  <td className="px-4 py-3 text-right" style={{ color: 'oklch(0.75 0.015 252)' }}>
+                    {canCompute ? formatDollar(computedLabor) : entry.labor.subtotal}
+                  </td>
                 </tr>
                 <tr style={{ background: 'oklch(0.18 0.06 183)' }}>
-                  <td className="px-4 py-3 font-bold text-white text-base">TOTAL (estimated)</td>
-                  <td className="px-4 py-3 text-right font-bold text-white text-base">{entry.estimatedTotal}</td>
+                  <td className="px-4 py-3 font-bold text-white text-base">TOTAL (this example)</td>
+                  <td className="px-4 py-3 text-right font-bold text-white text-base">
+                    {canCompute ? formatDollar(computedTotal) : entry.estimatedTotal}
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -290,7 +333,7 @@ export default function RepairCostEntryPage({ params }: { params: { slug: string
                 <Link href="/register/investor"
                   className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.98]"
                   style={{ border: '1px solid oklch(0.40 0.02 252)', color: 'oklch(0.75 0.015 252)' }}>
-                  Investors — $50/mo →
+                  Investors — $50/month per property →
                 </Link>
               </>
             )}
