@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SiteFooter } from '@/components/SiteFooter'
+import { SiteNav } from '@/components/SiteNav'
 import TrackingLink from '@/components/TrackingLink'
 
 export const metadata: Metadata = {
@@ -39,7 +41,7 @@ const faqItems = [
 
 export default function MaintenanceProfessionalsPage() {
   return (
-    <div style={{ background: 'oklch(0.13 0.022 252)', color: 'oklch(0.96 0.008 252)' }} className="min-h-screen font-sans">
+    <div style={{ background: '#F8FAFC', color: '#334155' }} className="min-h-screen font-sans">
 
       {/* JSON-LD FAQPage */}
       <script
@@ -60,33 +62,21 @@ export default function MaintenanceProfessionalsPage() {
         }}
       />
 
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 h-16"
-        style={{ background: 'oklch(0.13 0.022 252 / 0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid oklch(0.20 0.022 252)' }}>
-        <Link href="/" className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tags-logo.jpg" alt="TAGS" className="h-9 max-w-[120px] object-contain rounded-md" />
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link href="/login" className="px-4 py-2 rounded-lg text-sm font-medium transition-colors" style={{ color: 'oklch(0.65 0.02 252)' }}>Sign In</Link>
-          <Link href="/register" className="px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: 'oklch(0.57 0.135 183)' }}>Sign Up</Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
-      <section className="relative px-6 md:px-12 pt-24 pb-20 max-w-5xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-6"
-          style={{ background: 'oklch(0.20 0.05 183)', color: 'oklch(0.72 0.12 183)', border: '1px solid oklch(0.30 0.08 183)' }}>
-          <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'oklch(0.57 0.135 183)' }} />
+      <section className="px-6 md:px-12 pt-20 pb-16 max-w-5xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium mb-6"
+          style={{ background: '#F0FDFA', color: '#134E4A', border: '1px solid #CCFBF1' }}>
           For Maintenance Professionals
         </div>
 
-        <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
+        <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6" style={{ color: '#0F172A' }}>
           Document the Scope<br />
-          <span style={{ color: 'oklch(0.57 0.135 183)' }}>Before You Call the Contractor.</span>
+          Before You Call the Contractor.
         </h1>
 
-        <p className="text-xl leading-relaxed mb-8 max-w-3xl mx-auto" style={{ color: 'oklch(0.65 0.02 252)' }}>
+        <p className="text-xl leading-relaxed mb-8 max-w-3xl mx-auto" style={{ color: '#334155', lineHeight: '1.7' }}>
           Generate professional Scopes of Work for internal approval before engaging contractors. Arrive at every vendor conversation with a defined, documented scope already in hand — no more back-and-forth on what the job actually covers.
         </p>
 
@@ -96,26 +86,26 @@ export default function MaintenanceProfessionalsPage() {
             eventName="signup_click"
             eventParams={{ audience: 'maintenance' }}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white transition-all duration-150 active:scale-[0.98]"
-            style={{ background: 'oklch(0.57 0.135 183)' }}
+            style={{ background: '#0F766E' }}
           >
             Start Free — First 3 SOWs Free →
           </TrackingLink>
           <Link href="/samples"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold transition-all duration-150"
-            style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.30 0.08 183)', color: 'oklch(0.72 0.12 183)' }}>
+            style={{ border: '2px solid #0F766E', color: '#0F766E', background: 'transparent' }}>
             See Sample SOWs →
           </Link>
         </div>
-        <p className="text-sm font-bold" style={{ color: 'oklch(0.78 0.16 75)' }}>
-          ✦ PM Account · First 3 SOWs Free Per Property · Then $50/month Per Property
+        <p className="text-sm font-semibold" style={{ color: '#0F766E' }}>
+          PM Account · First 3 SOWs Free Per Property · Then $50/month Per Property
         </p>
       </section>
 
       {/* PAIN POINTS */}
-      <section className="px-6 md:px-12 py-16" style={{ background: 'oklch(0.11 0.025 252)', borderTop: '1px solid oklch(0.18 0.022 252)', borderBottom: '1px solid oklch(0.18 0.022 252)' }}>
+      <section className="px-6 md:px-12 py-16" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">The problems TAGS solves for maintenance teams</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>The problems TAGS solves for maintenance teams</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -136,10 +126,10 @@ export default function MaintenanceProfessionalsPage() {
               },
             ].map(card => (
               <div key={card.title} className="rounded-2xl p-6"
-                style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
+                style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}>
                 <div className="text-3xl mb-4">{card.icon}</div>
-                <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{card.body}</p>
+                <h3 className="text-lg font-bold mb-3" style={{ color: '#0F172A' }}>{card.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>{card.body}</p>
               </div>
             ))}
           </div>
@@ -147,10 +137,10 @@ export default function MaintenanceProfessionalsPage() {
       </section>
 
       {/* USE CASES */}
-      <section className="px-6 md:px-12 py-24 max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>Use cases</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How maintenance professionals use TAGS</h2>
+      <section className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>Use cases</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>How maintenance professionals use TAGS</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {[
@@ -171,35 +161,35 @@ export default function MaintenanceProfessionalsPage() {
             },
           ].map(card => (
             <div key={card.title} className="rounded-2xl p-6"
-              style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
+              style={{ background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
               <div className="text-3xl mb-4">{card.icon}</div>
-              <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{card.body}</p>
+              <h3 className="text-lg font-bold mb-3" style={{ color: '#0F172A' }}>{card.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>{card.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ACCOUNT INFO */}
-      <section className="px-6 md:px-12 py-20" style={{ background: 'oklch(0.15 0.025 252)' }}>
+      <section className="px-6 md:px-12 py-16" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>Account & Pricing</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Use a PM account. Same plan.</h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: 'oklch(0.60 0.025 252)' }}>
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>Account & Pricing</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>Use a PM account. Same plan.</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
               Maintenance professionals use the same PM account as property managers. First 3 SOWs free per property, then $50/month per property for unlimited access.
             </p>
           </div>
           <div className="rounded-2xl p-8 max-w-lg mx-auto"
-            style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.30 0.08 183)' }}>
+            style={{ background: '#FFFFFF', border: '2px solid #0F766E' }}>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-xl font-bold text-white">PM Account</p>
-                <p className="text-sm font-bold mt-1" style={{ color: 'oklch(0.78 0.16 75)' }}>✦ First 3 SOWs Free Per Property · No Credit Card</p>
+                <p className="text-xl font-bold" style={{ color: '#0F172A' }}>PM Account</p>
+                <p className="text-sm font-semibold mt-1" style={{ color: '#0F766E' }}>First 3 SOWs Free Per Property · No Credit Card</p>
               </div>
               <div className="text-right">
-                <div className="text-4xl font-black text-white">$50</div>
-                <div className="text-xs" style={{ color: 'oklch(0.55 0.02 252)' }}>per month, per property</div>
+                <div className="text-4xl font-black" style={{ color: '#0F172A' }}>$50</div>
+                <div className="text-xs" style={{ color: '#64748B' }}>per month, per property</div>
               </div>
             </div>
             <ul className="space-y-3 mb-8">
@@ -212,8 +202,8 @@ export default function MaintenanceProfessionalsPage() {
                 'Print or export any SOW',
                 'Full project history for documentation',
               ].map(feat => (
-                <li key={feat} className="flex items-center gap-3 text-sm" style={{ color: 'oklch(0.75 0.015 252)' }}>
-                  <span style={{ color: 'oklch(0.57 0.135 183)' }}>✓</span> {feat}
+                <li key={feat} className="flex items-center gap-3 text-sm" style={{ color: '#334155' }}>
+                  <span style={{ color: '#0F766E' }}>✓</span> {feat}
                 </li>
               ))}
             </ul>
@@ -222,7 +212,7 @@ export default function MaintenanceProfessionalsPage() {
               eventName="signup_click"
               eventParams={{ audience: 'maintenance' }}
               className="inline-flex items-center justify-center w-full py-3.5 rounded-xl text-base font-semibold text-white transition-all"
-              style={{ background: 'oklch(0.57 0.135 183)' }}
+              style={{ background: '#0F766E' }}
             >
               Start Free →
             </TrackingLink>
@@ -231,33 +221,22 @@ export default function MaintenanceProfessionalsPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 md:px-12 py-24 max-w-4xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>FAQ</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Questions maintenance professionals ask</h2>
+      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>FAQ</p>
+          <h2 className="text-3xl md:text-4xl font-bold" style={{ color: '#0F172A' }}>Questions maintenance professionals ask</h2>
         </div>
         <div className="space-y-4">
           {faqItems.map(({ q, a }) => (
-            <div key={q} className="rounded-2xl p-6" style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
-              <h3 className="text-base font-semibold text-white mb-2">{q}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{a}</p>
+            <div key={q} className="rounded-2xl p-6" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+              <h3 className="text-base font-semibold mb-2" style={{ color: '#0F172A' }}>{q}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>{a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-10 mt-16" style={{ borderTop: '1px solid oklch(0.20 0.022 252)' }}>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-6 text-sm" style={{ color: 'oklch(0.50 0.02 252)' }}>
-            <Link href="/terms" className="hover:underline">Terms</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            <Link href="/samples" className="hover:underline">Sample SOWs</Link>
-            <Link href="/resources" className="hover:underline">Resources</Link>
-          </div>
-          <p className="text-xs" style={{ color: 'oklch(0.40 0.015 252)' }}>© 2026 TAGS — The Apartment Guys System</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   )

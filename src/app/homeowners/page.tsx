@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteFooter } from '@/components/SiteFooter'
+import { SiteNav } from '@/components/SiteNav'
 import TrackingLink from '@/components/TrackingLink'
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ const faqItems = [
 
 export default function HomeownersPage() {
   return (
-    <div style={{ background: 'oklch(0.13 0.022 252)', color: 'oklch(0.96 0.008 252)' }} className="min-h-screen font-sans">
+    <div style={{ background: '#F8FAFC', color: '#334155' }} className="min-h-screen font-sans">
 
       {/* JSON-LD FAQPage */}
       <script
@@ -61,33 +62,21 @@ export default function HomeownersPage() {
         }}
       />
 
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 h-16"
-        style={{ background: 'oklch(0.13 0.022 252 / 0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid oklch(0.20 0.022 252)' }}>
-        <Link href="/" className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tags-logo.jpg" alt="TAGS" className="h-9 max-w-[120px] object-contain rounded-md" />
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link href="/login" className="px-4 py-2 rounded-lg text-sm font-medium transition-colors" style={{ color: 'oklch(0.65 0.02 252)' }}>Sign In</Link>
-          <Link href="/register" className="px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: 'oklch(0.57 0.135 183)' }}>Sign Up</Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
-      <section className="relative px-6 md:px-12 pt-24 pb-20 max-w-5xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-6"
-          style={{ background: 'oklch(0.20 0.05 183)', color: 'oklch(0.72 0.12 183)', border: '1px solid oklch(0.30 0.08 183)' }}>
-          <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'oklch(0.57 0.135 183)' }} />
+      <section className="px-6 md:px-12 pt-20 pb-16 max-w-5xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium mb-6"
+          style={{ background: '#F0FDFA', color: '#134E4A', border: '1px solid #CCFBF1' }}>
           For Homeowners
         </div>
 
-        <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
+        <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6" style={{ color: '#0F172A' }}>
           Before You Hire a Contractor…<br />
-          <span style={{ color: 'oklch(0.57 0.135 183)' }}>Tag Your Project.</span>
+          Tag Your Project.
         </h1>
 
-        <p className="text-xl leading-relaxed mb-8 max-w-3xl mx-auto" style={{ color: 'oklch(0.65 0.02 252)' }}>
+        <p className="text-xl leading-relaxed mb-8 max-w-3xl mx-auto" style={{ color: '#334155', lineHeight: '1.7' }}>
           Describe the problem in plain English, upload a photo, and get a professional Scope of Work with a cost estimate — in 60 seconds. Share it with any contractor you choose. No contractor network. No subscription. No guessing.
         </p>
 
@@ -97,47 +86,45 @@ export default function HomeownersPage() {
             eventName="signup_click"
             eventParams={{ audience: 'homeowner' }}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white transition-all duration-150 active:scale-[0.98]"
-            style={{ background: 'oklch(0.57 0.135 183)' }}
+            style={{ background: '#0F766E' }}
           >
             Get a SOW — $20 →
           </TrackingLink>
           <Link href="/samples"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold transition-all duration-150"
-            style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.30 0.08 183)', color: 'oklch(0.72 0.12 183)' }}>
+            style={{ border: '2px solid #0F766E', color: '#0F766E', background: 'transparent' }}>
             See a Sample SOW →
           </Link>
         </div>
-        <p className="text-sm" style={{ color: 'oklch(0.52 0.02 252)' }}>
+        <p className="text-sm" style={{ color: '#64748B' }}>
           $20 per Scope of Work · No subscription · Forward to any contractor you choose
         </p>
       </section>
 
       {/* PAIN POINT */}
-      <section className="px-6 md:px-12 py-16" style={{ background: 'oklch(0.11 0.025 252)', borderTop: '1px solid oklch(0.18 0.022 252)', borderBottom: '1px solid oklch(0.18 0.022 252)' }}>
+      <section className="px-6 md:px-12 py-16" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-lg mb-5" style={{ color: 'oklch(0.62 0.02 252)' }}>
+          <p className="text-lg mb-5" style={{ color: '#334155', lineHeight: '1.7' }}>
             You describe the same leaky roof to three contractors. The first recommends partial patch work. The second wants to tear off the whole thing. The third brings a subcontractor for work the others do in-house.
           </p>
-          <p className="text-3xl md:text-4xl font-black text-white tracking-tight mb-3">
+          <p className="text-3xl md:text-4xl font-black leading-tight mb-3" style={{ color: '#0F172A' }}>
             Three contractors, three different scopes, three different prices.
           </p>
-          <p className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'oklch(0.78 0.18 55)' }}>
+          <p className="text-3xl md:text-4xl font-black leading-tight" style={{ color: '#0F766E' }}>
             That&apos;s not competitive bidding — that&apos;s guessing.
           </p>
-          <p className="text-lg mt-6 max-w-2xl mx-auto" style={{ color: 'oklch(0.65 0.02 252)' }}>
+          <p className="text-lg mt-6 max-w-2xl mx-auto" style={{ color: '#334155', lineHeight: '1.7' }}>
             When every contractor defines the job differently, you can&apos;t compare quotes. You end up picking a number instead of evaluating actual work. TAGS fixes this by giving everyone the same starting document.
           </p>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="px-6 md:px-12 py-24 max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>How it works</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Three steps to a professional SOW</h2>
-          <p className="text-lg" style={{ color: 'oklch(0.60 0.025 252)' }}>
-            From your phone. In under 60 seconds.
-          </p>
+      <section className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>How it works</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>Three steps to a professional SOW</h2>
+          <p className="text-lg" style={{ color: '#64748B' }}>From your phone. In under 60 seconds.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -161,24 +148,22 @@ export default function HomeownersPage() {
               body: 'Send the same SOW to every contractor you contact. Each one bids on the identical, clearly defined project. Now you\'re comparing their prices on the same work — not their interpretations of your problem.',
             },
           ].map(card => (
-            <div key={card.step} className="rounded-2xl p-6 relative overflow-hidden"
-              style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
-              <div className="absolute top-2 right-3 text-5xl font-black opacity-10 select-none" style={{ color: 'oklch(0.57 0.135 183)' }}>{card.step}</div>
+            <div key={card.step} className="rounded-2xl p-6" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
               <div className="text-3xl mb-4">{card.icon}</div>
-              <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{card.body}</p>
+              <h3 className="text-lg font-bold mb-3" style={{ color: '#0F172A' }}>{card.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>{card.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* SOW SECTIONS */}
-      <section className="px-6 md:px-12 py-20" style={{ background: 'oklch(0.15 0.025 252)' }}>
+      <section className="px-6 md:px-12 py-16" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>Every SOW includes</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Seven professional sections, every time</h2>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: 'oklch(0.60 0.025 252)' }}>
+          <div className="text-center mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>Every SOW includes</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>Seven professional sections, every time</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
               A contractor-ready document that covers every angle of your repair — from what needs to happen to what it should cost.
             </p>
           </div>
@@ -196,12 +181,12 @@ export default function HomeownersPage() {
             ].map(card => (
               <div key={card.title} className="rounded-xl p-5"
                 style={{
-                  background: card.highlight ? 'oklch(0.18 0.06 183)' : 'oklch(0.17 0.022 252)',
-                  border: `1px solid ${card.highlight ? 'oklch(0.35 0.10 183)' : 'oklch(0.22 0.022 252)'}`,
+                  background: card.highlight ? '#F0FDFA' : '#FFFFFF',
+                  border: card.highlight ? '1px solid #CCFBF1' : '1px solid #E2E8F0',
                 }}>
                 <div className="text-2xl mb-3">{card.icon}</div>
-                <h3 className="text-sm font-semibold text-white mb-1.5">{card.title}</h3>
-                <p className="text-xs leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{card.desc}</p>
+                <h3 className="text-sm font-semibold mb-1.5" style={{ color: '#0F172A' }}>{card.title}</h3>
+                <p className="text-xs leading-relaxed" style={{ color: '#64748B' }}>{card.desc}</p>
               </div>
             ))}
           </div>
@@ -209,24 +194,24 @@ export default function HomeownersPage() {
       </section>
 
       {/* PRICING */}
-      <section className="px-6 md:px-12 py-24 max-w-4xl mx-auto">
+      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>Pricing</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">$20 per SOW. That&apos;s it.</h2>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'oklch(0.60 0.025 252)' }}>
+          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>Pricing</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#0F172A' }}>$20 per SOW. That&apos;s it.</h2>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
             No subscription. No monthly fee. Pay only when you need a Scope of Work. One project, one payment, one document.
           </p>
         </div>
         <div className="rounded-2xl p-8 max-w-lg mx-auto"
-          style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.30 0.08 183)' }}>
+          style={{ background: '#FFFFFF', border: '2px solid #0F766E' }}>
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-xl font-bold text-white">Homeowner</p>
-              <p className="text-sm mt-1" style={{ color: 'oklch(0.60 0.025 252)' }}>Pay as you go</p>
+              <p className="text-xl font-bold" style={{ color: '#0F172A' }}>Homeowner</p>
+              <p className="text-sm mt-1" style={{ color: '#64748B' }}>Pay as you go</p>
             </div>
             <div className="text-right">
-              <div className="text-4xl font-black text-white">$20</div>
-              <div className="text-xs" style={{ color: 'oklch(0.55 0.02 252)' }}>per SOW</div>
+              <div className="text-4xl font-black" style={{ color: '#0F172A' }}>$20</div>
+              <div className="text-xs" style={{ color: '#64748B' }}>per SOW</div>
             </div>
           </div>
           <ul className="space-y-3 mb-8">
@@ -239,8 +224,8 @@ export default function HomeownersPage() {
               'Forward to any contractor you choose',
               'No contractor network required',
             ].map(feat => (
-              <li key={feat} className="flex items-center gap-3 text-sm" style={{ color: 'oklch(0.75 0.015 252)' }}>
-                <span style={{ color: 'oklch(0.57 0.135 183)' }}>✓</span> {feat}
+              <li key={feat} className="flex items-center gap-3 text-sm" style={{ color: '#334155' }}>
+                <span style={{ color: '#0F766E' }}>✓</span> {feat}
               </li>
             ))}
           </ul>
@@ -249,7 +234,7 @@ export default function HomeownersPage() {
             eventName="signup_click"
             eventParams={{ audience: 'homeowner' }}
             className="inline-flex items-center justify-center w-full py-3.5 rounded-xl text-base font-semibold text-white transition-all"
-            style={{ background: 'oklch(0.57 0.135 183)' }}
+            style={{ background: '#0F766E' }}
           >
             Get Your SOW — $20 →
           </TrackingLink>
@@ -257,17 +242,17 @@ export default function HomeownersPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 md:px-12 py-20" style={{ background: 'oklch(0.15 0.025 252)' }}>
+      <section className="px-6 md:px-12 py-16" style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0' }}>
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'oklch(0.57 0.135 183)' }}>FAQ</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Questions homeowners ask</h2>
+          <div className="text-center mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#0F766E' }}>FAQ</p>
+            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: '#0F172A' }}>Questions homeowners ask</h2>
           </div>
           <div className="space-y-4">
             {faqItems.map(({ q, a }) => (
-              <div key={q} className="rounded-2xl p-6" style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
-                <h3 className="text-base font-semibold text-white mb-2">{q}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'oklch(0.60 0.025 252)' }}>{a}</p>
+              <div key={q} className="rounded-2xl p-6" style={{ background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
+                <h3 className="text-base font-semibold mb-2" style={{ color: '#0F172A' }}>{q}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>{a}</p>
               </div>
             ))}
           </div>
@@ -275,23 +260,23 @@ export default function HomeownersPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-6 md:px-12 py-24 max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto text-center">
+        <h2 className="text-4xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: '#0F172A' }}>
           Ready to tag your project?
         </h2>
-        <p className="text-lg mb-4 max-w-2xl mx-auto" style={{ color: 'oklch(0.60 0.025 252)' }}>
+        <p className="text-lg mb-4 max-w-2xl mx-auto" style={{ color: '#334155', lineHeight: '1.7' }}>
           Get a professional Scope of Work for $20. Share it with any contractor you choose. Know what your repair should cost before anyone shows up.
         </p>
-        <p className="text-sm mb-8" style={{ color: 'oklch(0.55 0.02 252)' }}>
+        <p className="text-sm mb-8" style={{ color: '#64748B' }}>
           Want to see what a TAGS SOW looks like first?{' '}
-          <Link href="/samples" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>Browse sample SOWs →</Link>
+          <Link href="/samples" className="underline" style={{ color: '#0F766E' }}>Browse sample SOWs →</Link>
         </p>
         <TrackingLink
           href="/register/homeowner"
           eventName="signup_click"
           eventParams={{ audience: 'homeowner' }}
           className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white transition-all duration-150 active:scale-[0.98]"
-          style={{ background: 'oklch(0.57 0.135 183)' }}
+          style={{ background: '#0F766E' }}
         >
           Get a SOW — $20 →
         </TrackingLink>

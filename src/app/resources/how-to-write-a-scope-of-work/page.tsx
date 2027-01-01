@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteFooter } from '@/components/SiteFooter'
+import { SiteNav } from '@/components/SiteNav'
 
 export const metadata: Metadata = {
   title: 'How to Write a Scope of Work for Home Repairs — TAGS',
@@ -14,7 +15,7 @@ export default function HowToWriteAScopeOfWorkPage() {
   const publishDate = '2026-06-01'
 
   return (
-    <div style={{ background: 'oklch(0.13 0.022 252)', color: 'oklch(0.96 0.008 252)' }} className="min-h-screen font-sans">
+    <div style={{ background: '#F8FAFC', color: '#334155' }} className="min-h-screen font-sans">
 
       {/* JSON-LD Article */}
       <script
@@ -40,49 +41,38 @@ export default function HowToWriteAScopeOfWorkPage() {
         }}
       />
 
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 h-16"
-        style={{ background: 'oklch(0.13 0.022 252 / 0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid oklch(0.20 0.022 252)' }}>
-        <Link href="/" className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tags-logo.jpg" alt="TAGS" className="h-9 max-w-[120px] object-contain rounded-md" />
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link href="/login" className="px-4 py-2 rounded-lg text-sm font-medium transition-colors" style={{ color: 'oklch(0.65 0.02 252)' }}>Sign In</Link>
-          <Link href="/register" className="px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: 'oklch(0.57 0.135 183)' }}>Sign Up</Link>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* ARTICLE */}
       <article className="px-6 md:px-12 pt-16 pb-24 max-w-3xl mx-auto">
 
         {/* Breadcrumb */}
-        <nav className="text-sm mb-8" style={{ color: 'oklch(0.50 0.02 252)' }}>
-          <Link href="/resources" className="hover:underline" style={{ color: 'oklch(0.57 0.135 183)' }}>Resources</Link>
+        <nav className="text-sm mb-8" style={{ color: '#64748B' }}>
+          <Link href="/resources" className="hover:underline" style={{ color: '#0F766E' }}>Resources</Link>
           <span className="mx-2">›</span>
           <span>How to Write a Scope of Work for Home Repairs</span>
         </nav>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-6"
-          style={{ background: 'oklch(0.20 0.05 183)', color: 'oklch(0.72 0.12 183)', border: '1px solid oklch(0.30 0.08 183)' }}>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium mb-6"
+          style={{ background: '#F0FDFA', color: '#134E4A', border: '1px solid #CCFBF1' }}>
           All Audiences
         </div>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+        <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: '#0F172A' }}>
           How to Write a Scope of Work for Home Repairs
         </h1>
 
-        <p className="text-sm mb-10" style={{ color: 'oklch(0.50 0.02 252)' }}>
+        <p className="text-sm mb-10" style={{ color: '#64748B' }}>
           By TAGS Editorial Team · 7 min read
         </p>
 
-        <div className="prose prose-invert max-w-none space-y-6 text-base leading-relaxed" style={{ color: 'oklch(0.72 0.015 252)' }}>
+        <div className="space-y-6 text-base leading-relaxed" style={{ color: '#334155', lineHeight: '1.7', fontSize: '17px' }}>
 
           <p>
             Most home repair projects go sideways before the first nail is driven. The problem usually isn&apos;t the contractor&apos;s skill. It&apos;s the absence of a written document defining exactly what work is being done. A Scope of Work is that document — and for any repair project above a few hundred dollars, it is not optional.
           </p>
 
-          <h2 className="text-2xl font-bold text-white mt-10 mb-4">What Is a Scope of Work?</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4" style={{ color: '#0F172A' }}>What Is a Scope of Work?</h2>
 
           <p>
             A Scope of Work (SOW) is a written specification that defines the work to be performed on a project. It answers the fundamental questions: What needs to be done? How should it be done? What materials are required? What does it cost? Who is responsible for what?
@@ -93,10 +83,10 @@ export default function HowToWriteAScopeOfWorkPage() {
           </p>
 
           <p>
-            For <Link href="/homeowners" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>homeowners</Link> and <Link href="/property-managers" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>property managers</Link> alike, the SOW is the single most powerful document in the repair process. And yet most repairs happen without one.
+            For <Link href="/homeowners" className="underline" style={{ color: '#0F766E' }}>homeowners</Link> and <Link href="/property-managers" className="underline" style={{ color: '#0F766E' }}>property managers</Link> alike, the SOW is the single most powerful document in the repair process. And yet most repairs happen without one.
           </p>
 
-          <h2 className="text-2xl font-bold text-white mt-10 mb-4">The 7 Sections Every Professional SOW Needs</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4" style={{ color: '#0F172A' }}>The 7 Sections Every Professional SOW Needs</h2>
 
           <p>
             A well-constructed Scope of Work covers every dimension of the repair — from the initial problem statement to what the site should look like after the work is complete. Here are the seven sections that belong in every professional SOW:
@@ -141,18 +131,18 @@ export default function HowToWriteAScopeOfWorkPage() {
               },
             ].map(section => (
               <div key={section.num} className="rounded-xl p-5"
-                style={{ background: 'oklch(0.17 0.022 252)', border: '1px solid oklch(0.22 0.022 252)' }}>
+                style={{ background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
                 <div className="flex items-center gap-3 mb-2">
                   <span className="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0"
-                    style={{ background: 'oklch(0.20 0.05 183)', color: 'oklch(0.72 0.12 183)' }}>{section.num}</span>
-                  <h3 className="text-base font-semibold text-white">{section.title}</h3>
+                    style={{ background: '#F0FDFA', color: '#0F766E' }}>{section.num}</span>
+                  <h3 className="text-base font-semibold" style={{ color: '#0F172A' }}>{section.title}</h3>
                 </div>
-                <p className="text-sm leading-relaxed ml-10" style={{ color: 'oklch(0.65 0.02 252)' }}>{section.body}</p>
+                <p className="text-sm leading-relaxed ml-10" style={{ color: '#334155', lineHeight: '1.7' }}>{section.body}</p>
               </div>
             ))}
           </div>
 
-          <h2 className="text-2xl font-bold text-white mt-10 mb-4">Common Mistakes Homeowners Make When Scoping Work</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4" style={{ color: '#0F172A' }}>Common Mistakes Homeowners Make When Scoping Work</h2>
 
           <p>
             Most homeowners either skip the SOW entirely or write something too vague to be useful. Here are the most common mistakes:
@@ -167,13 +157,13 @@ export default function HowToWriteAScopeOfWorkPage() {
               'Writing a scope after the contractor has already visited. By the time a contractor has walked your property, they\'ve already formed a scope in their head. If you let them define the work, you\'ve lost control of the baseline.',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="mt-1 shrink-0" style={{ color: 'oklch(0.78 0.18 55)' }}>✗</span>
+                <span className="mt-1 shrink-0" style={{ color: '#EF4444' }}>✗</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <h2 className="text-2xl font-bold text-white mt-10 mb-4">Why Contractors Respond Better to Scoped Jobs</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4" style={{ color: '#0F172A' }}>Why Contractors Respond Better to Scoped Jobs</h2>
 
           <p>
             Professional contractors actually prefer working from a defined scope. When a job is clearly scoped, there&apos;s less risk of misunderstanding, fewer change order conversations, and a cleaner path to payment. Contractors who work with property managers and commercial clients deal with professional SOWs regularly — and they know how to price against one efficiently.
@@ -183,7 +173,7 @@ export default function HowToWriteAScopeOfWorkPage() {
             When you send a contractor a vague description of a problem, they have to do the scoping work themselves — which takes time, creates inconsistency, and builds in a risk premium to cover the uncertainty. When you send them a defined SOW, they can go straight to pricing. That efficiency often shows up in the bid.
           </p>
 
-          <h2 className="text-2xl font-bold text-white mt-10 mb-4">How AI Changes the Equation</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4" style={{ color: '#0F172A' }}>How AI Changes the Equation</h2>
 
           <p>
             Writing a professional SOW used to require construction knowledge, time, and experience. Most homeowners and property managers don&apos;t have all three — which is why most repairs happen without one.
@@ -195,21 +185,21 @@ export default function HowToWriteAScopeOfWorkPage() {
 
           <p>
             The result is a contractor-ready document from your phone, before you&apos;ve contacted a single vendor. See what TAGS SOWs look like in practice:{' '}
-            <Link href="/samples" className="underline" style={{ color: 'oklch(0.57 0.135 183)' }}>browse our sample SOWs →</Link>
+            <Link href="/samples" className="underline" style={{ color: '#0F766E' }}>browse our sample SOWs →</Link>
           </p>
 
           <div className="rounded-2xl p-6 mt-10"
-            style={{ background: 'oklch(0.18 0.06 183)', border: '1px solid oklch(0.30 0.08 183)' }}>
-            <p className="text-lg font-bold text-white mb-2">The bottom line</p>
-            <p style={{ color: 'oklch(0.72 0.12 183)' }}>
+            style={{ background: '#F0FDFA', border: '1px solid #CCFBF1' }}>
+            <p className="text-lg font-bold mb-2" style={{ color: '#0F172A' }}>The bottom line</p>
+            <p style={{ color: '#134E4A' }}>
               A professional Scope of Work is the single document that separates an informed repair from a guessing game. Write it before you contact a contractor — or use TAGS to generate one in 60 seconds from your phone.
             </p>
           </div>
 
         </div>
 
-        <div className="mt-14 pt-8" style={{ borderTop: '1px solid oklch(0.22 0.022 252)' }}>
-          <Link href="/resources" className="text-sm font-semibold hover:underline" style={{ color: 'oklch(0.57 0.135 183)' }}>
+        <div className="mt-14 pt-8" style={{ borderTop: '1px solid #E2E8F0' }}>
+          <Link href="/resources" className="text-sm font-semibold hover:underline" style={{ color: '#0F766E' }}>
             ← Back to Resources
           </Link>
         </div>
