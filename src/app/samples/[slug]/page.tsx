@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { SiteFooter } from '@/components/SiteFooter'
 import { getSampleBySlug, SAMPLE_SCOPES } from '@/lib/sample-scopes'
 import SOWViewer from '@/components/SOWViewer'
 import type { Metadata } from 'next'
@@ -122,6 +123,7 @@ export default function SampleScopePage({ params }: { params: { slug: string } }
           </div>
         )}
       </div>
+      <SiteFooter />
     </div>
   )
 }

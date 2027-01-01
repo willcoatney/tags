@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SiteFooter } from '@/components/SiteFooter'
 
 const SAMPLES = [
   { slug: 'roof-leak-repair', title: 'Roof Leak Repair', icon: '🏠', desc: 'Identify and repair active roof leaks, flashing, and underlayment.' },
@@ -81,6 +82,7 @@ export default function SamplesPage() {
           </div>
         </div>
       </div>
+      <SiteFooter />
     </div>
   )
 }

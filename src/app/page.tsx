@@ -1,3 +1,4 @@
+import { SiteFooter } from '@/components/SiteFooter'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import ShowcaseTabs from '@/components/ShowcaseTabs'
@@ -714,35 +715,7 @@ function LandingPage() {
         }}
       />
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-8" style={{ borderTop: '1px solid oklch(0.20 0.022 252)' }}>
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <img src="/tags-logo.jpg" alt="TAGS" className="h-7 max-w-[90px] object-contain rounded-sm" />
-            <span className="text-sm" style={{ color: 'oklch(0.38 0.015 252)' }}>— Your Project. Professionally Defined.</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/login" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Sign In</Link>
-            <Link href="/homeowners" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Homeowners</Link>
-            <Link href="/property-managers" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Property Managers</Link>
-            <Link href="/property-investors" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Investors</Link>
-            <Link href="/maintenance-professionals" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Maintenance Pros</Link>
-            <Link href="/resources" className="text-sm transition-colors duration-150" style={{ color: 'oklch(0.45 0.015 252)' }}>Resources</Link>
-          </div>
-        </div>
-        <div className="max-w-6xl mx-auto mt-6 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: '1px solid oklch(0.17 0.022 252)' }}>
-          <p className="text-xs" style={{ color: 'oklch(0.32 0.015 252)' }}>
-            © {new Date().getFullYear()} TAGS — The Apartment Guys System. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <a href="mailto:hello@tagyourproject.com" className="text-xs transition-colors" style={{ color: 'oklch(0.45 0.015 252)' }}>hello@tagyourproject.com</a>
-            <Link href="/legal" className="text-xs transition-colors" style={{ color: 'oklch(0.45 0.015 252)' }}>Legal</Link>
-            <Link href="/privacy" className="text-xs transition-colors" style={{ color: 'oklch(0.45 0.015 252)' }}>Privacy</Link>
-            <Link href="/terms" className="text-xs transition-colors" style={{ color: 'oklch(0.45 0.015 252)' }}>Terms</Link>
-            <Link href="/accessibility" className="text-xs transition-colors" style={{ color: 'oklch(0.45 0.015 252)' }}>Accessibility</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   )

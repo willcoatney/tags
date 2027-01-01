@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SiteFooter } from '@/components/SiteFooter'
 
 export const metadata: Metadata = {
   title: 'Resources — TAGS | Home Repair & Contractor Guides',
@@ -58,8 +59,39 @@ export default function ResourcesPage() {
         </div>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-5">Home Repair &amp; Contractor Guides</h1>
         <p className="text-xl max-w-2xl" style={{ color: 'oklch(0.60 0.025 252)' }}>
-          Practical guides on comparing contractor estimates, writing professional scopes of work, and standardizing maintenance documentation for property managers.
+          Practical guides on comparing contractor estimates, writing professional scopes of work, and standardizing maintenance documentation — plus our new Repair Cost Library with itemized planning estimates.
         </p>
+      </section>
+
+      {/* REPAIR COST LIBRARY FEATURED CARD */}
+      <section className="px-6 md:px-12 pb-8 max-w-5xl mx-auto">
+        <Link
+          href="/resources/repair-cost-library"
+          className="block rounded-2xl p-6 md:p-8 transition-all duration-150 hover:border-[oklch(0.50_0.14_183)]"
+          style={{ background: 'oklch(0.17 0.04 183)', border: '2px solid oklch(0.38 0.10 183)' }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="flex-1">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full"
+                  style={{ background: 'oklch(0.57 0.135 183)', color: 'white' }}>
+                  New
+                </span>
+                <span className="text-xs font-medium" style={{ color: 'oklch(0.72 0.12 183)' }}>Repair Cost Library</span>
+              </div>
+              <h2 className="text-2xl font-bold text-white mb-2">Repair Cost Library</h2>
+              <p className="text-base" style={{ color: 'oklch(0.72 0.10 183)' }}>
+                Planning estimates for 10 common repairs — roof leaks, toilets, flooring, water heaters, and more. Itemized materials, labor, and total cost with real scope.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
+                style={{ background: 'oklch(0.57 0.135 183)' }}>
+                Browse cost estimates →
+              </span>
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* ARTICLE CARDS */}
@@ -87,18 +119,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-10 mt-16" style={{ borderTop: '1px solid oklch(0.20 0.022 252)' }}>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-6 text-sm" style={{ color: 'oklch(0.50 0.02 252)' }}>
-            <Link href="/terms" className="hover:underline">Terms</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            <Link href="/samples" className="hover:underline">Sample SOWs</Link>
-            <Link href="/resources" className="hover:underline">Resources</Link>
-          </div>
-          <p className="text-xs" style={{ color: 'oklch(0.40 0.015 252)' }}>© 2026 TAGS — The Apartment Guys System</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   )

@@ -25,5 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/resources/how-to-compare-contractor-estimates`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/resources/how-to-write-a-scope-of-work`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/resources/standardizing-apartment-maintenance-bids`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${base}/resources/repair-cost-library`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/resources/repair-cost-library/roof-leak-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/drywall-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/window-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/toilet-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/pipe-leak-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/water-heater-replacement`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/door-repair-replacement`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/gutter-repair`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/flooring-replacement`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/resources/repair-cost-library/painting-make-ready`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
   ]
 }

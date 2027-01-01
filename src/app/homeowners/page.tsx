@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SiteFooter } from '@/components/SiteFooter'
 import TrackingLink from '@/components/TrackingLink'
 
 export const metadata: Metadata = {
@@ -296,18 +297,7 @@ export default function HomeownersPage() {
         </TrackingLink>
       </section>
 
-      {/* FOOTER */}
-      <footer className="px-6 md:px-12 py-10 mt-16" style={{ borderTop: '1px solid oklch(0.20 0.022 252)' }}>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-6 text-sm" style={{ color: 'oklch(0.50 0.02 252)' }}>
-            <Link href="/terms" className="hover:underline">Terms</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            <Link href="/samples" className="hover:underline">Sample SOWs</Link>
-            <Link href="/resources" className="hover:underline">Resources</Link>
-          </div>
-          <p className="text-xs" style={{ color: 'oklch(0.40 0.015 252)' }}>© 2026 TAGS — The Apartment Guys System</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   )
