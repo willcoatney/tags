@@ -1,6 +1,7 @@
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteNav } from '@/components/SiteNav'
 import { FAQSection } from '@/components/FAQSection'
+import { SamplePreview } from '@/components/SamplePreview'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
@@ -41,19 +42,22 @@ function LandingPage() {
       <section className="px-6 md:px-12 pt-20 pb-16 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium mb-6"
           style={{ background: '#F0FDFA', color: '#134E4A', border: '1px solid #CCFBF1' }}>
-          AI-Generated Scopes of Work
+          Before you hire a contractor…
         </div>
         <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-5" style={{ color: '#0F172A' }}>
-          Before You Hire a Contractor…<br className="hidden md:block" /> TAG Your Project.
+          Stop letting contractors<br className="hidden md:block" /> write their own scope.
         </h1>
-        <p className="text-lg md:text-xl max-w-2xl mx-auto mb-8" style={{ color: '#334155', lineHeight: '1.7' }}>
-          Upload photos. Get a professional scope and estimated costs. Compare contractor bids apples to apples.
+        <p className="text-lg md:text-xl max-w-2xl mx-auto mb-3" style={{ color: '#334155', lineHeight: '1.7' }}>
+          Three contractors. Three different opinions. Three different prices — and you have no idea who&apos;s right.
+        </p>
+        <p className="text-lg md:text-xl max-w-2xl mx-auto mb-8" style={{ color: '#64748B', lineHeight: '1.7' }}>
+          TAGS gives you an independent scope and cost estimate in 60 seconds — before anyone shows up with a clipboard.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/register"
             className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold text-white transition-all active:scale-[0.98]"
             style={{ background: '#0F766E' }}>
-            Get Started
+            Tag My Project →
           </Link>
           <Link href="/samples"
             className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold transition-all active:scale-[0.98]"
@@ -111,50 +115,8 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* SAMPLE SCOPE PREVIEW */}
-      <section className="px-6 md:px-12 py-16 max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-3" style={{ color: '#0F172A' }}>See What TAGS Produces</h2>
-        <p className="text-center text-base mb-10" style={{ color: '#64748B' }}>A real AI-generated scope from a photo and a plain-English description.</p>
-        <div className="rounded-2xl overflow-hidden shadow-sm" style={{ border: '1px solid #E2E8F0', background: '#FFFFFF' }}>
-          <div className="px-6 py-4" style={{ background: '#F0FDFA', borderBottom: '1px solid #E2E8F0' }}>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full inline-block mb-2"
-              style={{ background: '#CCFBF1', color: '#134E4A' }}>Sample SOW</span>
-            <h3 className="font-bold text-lg" style={{ color: '#0F172A' }}>Roof Leak Repair — Active Leak, Flashing & Shingle Replacement</h3>
-            <p className="text-sm" style={{ color: '#64748B' }}>Residential / Multifamily · Generated in 47 seconds</p>
-          </div>
-          <div className="px-6 py-5 space-y-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#0F766E' }}>1. Project Overview</p>
-              <p className="text-sm leading-relaxed" style={{ color: '#334155', lineHeight: '1.7' }}>
-                Active water intrusion through roof at southwest bedroom corner, originating from failed flashing at roof-to-wall transition and approximately 25 SF of damaged asphalt shingles.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#0F766E' }}>2. Scope of Work (first 3 steps)</p>
-              <ol className="list-decimal list-inside space-y-1 text-sm" style={{ color: '#334155' }}>
-                <li>Inspect roof surface above reported leak; identify all water entry points</li>
-                <li>Remove and replace damaged shingles (~25 SF) and failed step flashing</li>
-                <li>Install ice-and-water shield underlayment at all repaired areas</li>
-              </ol>
-              <p className="text-sm mt-2 italic" style={{ color: '#94A3B8' }}>+ 5 more steps, materials list, site safety, cleanup &amp; warranty sections</p>
-            </div>
-          </div>
-          <div className="px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
-            style={{ borderTop: '1px solid #E2E8F0' }}>
-            <p className="text-sm font-semibold" style={{ color: '#334155' }}>Estimated Range: $500 – $1,200</p>
-            <Link href="/samples/roof-leak-repair"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold text-white"
-              style={{ background: '#0F766E' }}>
-              View Full Sample →
-            </Link>
-          </div>
-        </div>
-        <div className="text-center mt-6">
-          <Link href="/samples" className="text-sm font-medium hover:underline" style={{ color: '#0F766E' }}>
-            Browse all sample scopes →
-          </Link>
-        </div>
-      </section>
+      {/* SAMPLE SCOPE PREVIEW — interactive */}
+      <SamplePreview />
 
       {/* CREDIBILITY */}
       <section className="py-12" style={{ background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
